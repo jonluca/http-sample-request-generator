@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "nextjs", "import", "promise", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2021": true
+  },
+  "rules": {
+    "curly": ["error", "all"],
+    "no-empty": "off",
+    "no-case-declarations": "off",
+    "no-control-regex": "off",
+    "prefer-rest-params": "off",
+    "prefer-spread": "off",
+    "object-shorthand": "error",
+    "no-unused-vars": [
+      "warn",
+      {
+        "varsIgnorePattern": "^_",
+        "argsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "typescript/no-this-alias": "off",
+    "typescript/no-non-null-assertion": "off",
+    "typescript/no-empty-function": "off",
+    "typescript/ban-types": "off",
+    "typescript/no-empty-interface": "off",
+    "typescript/consistent-type-definitions": ["error", "interface"],
+    "typescript/consistent-type-imports": ["error", { "prefer": "type-imports" }],
+    "typescript/no-use-before-define": "off",
+    "typescript/ban-ts-comment": "off",
+    "typescript/no-explicit-any": "off",
+    "react/react-in-jsx-scope": "off",
+    "react/self-closing-comp": "error",
+    "react/exhaustive-deps": "warn",
+    "react/rules-of-hooks": "error"
+  }
+}

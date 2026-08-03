@@ -1,8 +1,8 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
 
-import type { CookieSerializeOptions } from "cookie";
-import { serialize } from "cookie";
+import type { SerializeOptions } from "cookie";
+import { stringifySetCookie } from "cookie";
 
 /**
  * This sets `cookie` using the `res` object
@@ -12,7 +12,7 @@ export const setCookie = (
   res: NextApiResponse,
   name: string,
   value: unknown,
-  options: CookieSerializeOptions = { httpOnly: true },
+  options: SerializeOptions = { httpOnly: true },
 ) => {
   const stringValue = typeof value === "object" ? "j:" + JSON.stringify(value) : String(value);
 
@@ -20,7 +20,7 @@ export const setCookie = (
     options.expires = new Date(Date.now() + options.maxAge * 1000);
   }
 
-  res.setHeader("Set-Cookie", serialize(name, stringValue, options));
+  res.setHeader("Set-Cookie", stringifySetCookie({ name, value: stringValue, ...options }));
 };
 
 interface Data {
